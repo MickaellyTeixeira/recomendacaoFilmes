@@ -1,12 +1,12 @@
+:- discontiguous filme/2, classificacao/2, ano/2, nota/2, tempo/2.
 % Base de conhecimento:
-
 
 % ==========================================
 % GENERO: ACAO
 % ==========================================
 
 % Filmes e seus respectivos generos
-filme(007_cassino_royale,acao).
+filme('007_cassino_royale',acao).
 filme(duro_de_matar,acao).
 filme(john_wick,acao).
 filme(missao_impossivel,acao).
@@ -15,7 +15,7 @@ filme(busca_implacavel,acao).
 filme(piratas_do_caribe,acao).
 filme(a_guerra_do_amanha,acao).
 filme(jurassic_park,acao).
-filme(60_segundos,acao).
+filme('60_segundos',acao).
 filme(o_pacto,acao).
 filme(os_mercenarios,acao).
 filme(a_mascara_do_zorro,acao).
@@ -36,7 +36,7 @@ filme(no_limite_do_amanha,acao).
 filme(duna,acao).
 
 % Classificacao etaria
-classificacao(007_cassino_royale,14).
+classificacao('007_cassino_royale',14).
 classificacao(duro_de_matar,14).
 classificacao(john_wick,16).
 classificacao(missao_impossivel,livre).
@@ -45,7 +45,7 @@ classificacao(busca_implacavel,16).
 classificacao(piratas_do_caribe,14).
 classificacao(a_guerra_do_amanha,14).
 classificacao(jurassic_park,livre).
-classificacao(60_segundos,14).
+classificacao('60_segundos',14).
 classificacao(o_pacto,14).
 classificacao(os_mercenarios,16).
 classificacao(a_mascara_do_zorro,12).
@@ -73,7 +73,7 @@ ano(busca_implacavel,2008).
 ano(piratas_do_caribe,2003).
 ano(a_guerra_do_amanha,2021).
 ano(jurassic_park,1993).
-ano(60_segundos,2000).
+ano('60_segundos',2000).
 ano(o_pacto,2023).
 ano(os_mercenarios,2010).
 ano(a_mascara_do_zorro,1998).
@@ -101,7 +101,7 @@ nota(busca_implacavel,7.7).
 nota(piratas_do_caribe,8.1).
 nota(a_guerra_do_amanha,6.6).
 nota(jurassic_park,8.2).
-nota(60_segundos,6.5).
+nota('60_segundos',6.5).
 nota(o_pacto,7.5).
 nota(os_mercenarios,6.4).
 nota(a_mascara_do_zorro,6.8).
@@ -121,7 +121,7 @@ nota(no_limite_do_amanha,7.9).
 nota(duna,8.0).
 
 % Tempo de duracao (em minutos)
-tempo(007_cassino_royale,146).
+tempo('007_cassino_royale',146).
 tempo(duro_de_matar,132).
 tempo(john_wick,101).
 tempo(missao_impossivel,110).
@@ -130,7 +130,7 @@ tempo(busca_implacavel,90).
 tempo(piratas_do_caribe,143).
 tempo(a_guerra_do_amanha,138).
 tempo(jurassic_park,127).
-tempo(60_segundos,118).
+tempo('60_segundos',118).
 tempo(o_pacto,123).
 tempo(os_mercenarios,103).
 tempo(a_mascara_do_zorro,136).
