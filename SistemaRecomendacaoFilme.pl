@@ -504,7 +504,7 @@ filme(titanic,romance).
 filme(orgulho_e_preconceito,romance).
 filme(o_segredo_de_brokeback_mountain,romance).
 filme(como_eu_era_antes_de_voce,romance).
-filme(10_coisas_que_eu_odeio_em_voce,romance).
+filme('10_coisas_que_eu_odeio_em_voce',romance).
 filme(diario_de_uma_paixao,romance).
 filme(la_la_land,romance).
 filme(como_perder_um_homem_em_10_dias,romance).
@@ -528,7 +528,7 @@ filme(se_fosse_verdade,romance).
 classificacao(orgulho_e_preconceito,livre).
 classificacao(o_segredo_de_brokeback_mountain,14).
 classificacao(como_eu_era_antes_de_voce,12).
-classificacao(10_coisas_que_eu_odeio_em_voce,12).
+classificacao('10_coisas_que_eu_odeio_em_voce',12).
 classificacao(diario_de_uma_paixao,14).
 classificacao(la_la_land,livre).
 classificacao(como_perder_um_homem_em_10_dias,12).
@@ -552,7 +552,7 @@ classificacao(se_fosse_verdade,livre).
 ano(orgulho_e_preconceito,2005).
 ano(o_segredo_de_brokeback_mountain,2005).
 ano(como_eu_era_antes_de_voce,2016).
-ano(10_coisas_que_eu_odeio_em_voce,1999).
+ano('10_coisas_que_eu_odeio_em_voce',1999).
 ano(diario_de_uma_paixao,2004).
 ano(la_la_land,2016).
 ano(como_perder_um_homem_em_10_dias,2003).
@@ -576,7 +576,7 @@ ano(se_fosse_verdade,2005).
 nota(orgulho_e_preconceito,7.8).
 nota(o_segredo_de_brokeback_mountain,7.7).
 nota(como_eu_era_antes_de_voce,7.4).
-nota(10_coisas_que_eu_odeio_em_voce,7.4).
+nota('10_coisas_que_eu_odeio_em_voce',7.4).
 nota(diario_de_uma_paixao,7.8).
 nota(la_la_land,8.0).
 nota(como_perder_um_homem_em_10_dias,6.6).
@@ -599,7 +599,7 @@ nota(se_fosse_verdade,6.7).
 tempo(orgulho_e_preconceito,129).
 tempo(o_segredo_de_brokeback_mountain,134).
 tempo(como_eu_era_antes_de_voce,110).
-tempo(10_coisas_que_eu_odeio_em_voce,97).
+tempo('10_coisas_que_eu_odeio_em_voce',97).
 tempo(diario_de_uma_paixao,123).
 tempo(la_la_land,128).
 tempo(como_perder_um_homem_em_10_dias,116).
