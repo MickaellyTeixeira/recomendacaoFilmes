@@ -1,10 +1,11 @@
+:- discontiguous filme/2, classificacao/2, ano/2, nota/2, tempo/2.
 % Base de conhecimento:
-
 
 % ==========================================
 % GENERO: ACAO
 % ==========================================
 
+% Filmes e seus respectivos generos
 filme('007_cassino_royale',acao).
 filme(duro_de_matar,acao).
 filme(john_wick,acao).
@@ -506,7 +507,7 @@ filme(titanic,romance).
 filme(orgulho_e_preconceito,romance).
 filme(o_segredo_de_brokeback_mountain,romance).
 filme(como_eu_era_antes_de_voce,romance).
-filme(10_coisas_que_eu_odeio_em_voce,romance).
+filme('10_coisas_que_eu_odeio_em_voce',romance).
 filme(diario_de_uma_paixao,romance).
 filme(la_la_land,romance).
 filme(como_perder_um_homem_em_10_dias,romance).
@@ -530,7 +531,7 @@ filme(se_fosse_verdade,romance).
 classificacao(orgulho_e_preconceito,livre).
 classificacao(o_segredo_de_brokeback_mountain,14).
 classificacao(como_eu_era_antes_de_voce,12).
-classificacao(10_coisas_que_eu_odeio_em_voce,12).
+classificacao('10_coisas_que_eu_odeio_em_voce',12).
 classificacao(diario_de_uma_paixao,14).
 classificacao(la_la_land,livre).
 classificacao(como_perder_um_homem_em_10_dias,12).
@@ -554,7 +555,7 @@ classificacao(se_fosse_verdade,livre).
 ano(orgulho_e_preconceito,2005).
 ano(o_segredo_de_brokeback_mountain,2005).
 ano(como_eu_era_antes_de_voce,2016).
-ano(10_coisas_que_eu_odeio_em_voce,1999).
+ano('10_coisas_que_eu_odeio_em_voce',1999).
 ano(diario_de_uma_paixao,2004).
 ano(la_la_land,2016).
 ano(como_perder_um_homem_em_10_dias,2003).
@@ -578,7 +579,7 @@ ano(se_fosse_verdade,2005).
 nota(orgulho_e_preconceito,7.8).
 nota(o_segredo_de_brokeback_mountain,7.7).
 nota(como_eu_era_antes_de_voce,7.4).
-nota(10_coisas_que_eu_odeio_em_voce,7.4).
+nota('10_coisas_que_eu_odeio_em_voce',7.4).
 nota(diario_de_uma_paixao,7.8).
 nota(la_la_land,8.0).
 nota(como_perder_um_homem_em_10_dias,6.6).
@@ -601,7 +602,7 @@ nota(se_fosse_verdade,6.7).
 tempo(orgulho_e_preconceito,129).
 tempo(o_segredo_de_brokeback_mountain,134).
 tempo(como_eu_era_antes_de_voce,110).
-tempo(10_coisas_que_eu_odeio_em_voce,97).
+tempo('10_coisas_que_eu_odeio_em_voce',97).
 tempo(diario_de_uma_paixao,123).
 tempo(la_la_land,128).
 tempo(como_perder_um_homem_em_10_dias,116).
@@ -876,10 +877,6 @@ filme(a_chegada,ficcao_cientifica).
 filme(mad_max_estrada_da_furia,ficcao_cientifica).
 filme(avatar,ficcao_cientifica).
 
-% Os filmes exterminador_do_futuro_2, jurassic_park, duna,
-% mad_max_estrada_da_furia e avatar ja tem classificacao, ano, nota e
-% tempo no bloco de ACAO, por isso nao se repetem abaixo.
-
 % Classificacao etaria
 classificacao(blade_runner,14).
 classificacao('2001_uma_odisseia_no_espaco',livre).
@@ -974,9 +971,6 @@ filme(louca_obsessao,suspense).
 filme(colateral,suspense).
 filme(os_homens_que_nao_amavam_as_mulheres,suspense).
 filme(intriga_internacional,suspense).
-
-% Os filmes parasita e cisne_negro ja tem classificacao, ano, nota e
-% tempo no bloco de DRAMA, por isso nao se repetem abaixo.
 
 % Classificacao etaria
 classificacao(se7en_os_sete_crimes_capitais,16).
@@ -1173,5 +1167,37 @@ tempo(fale_comigo,95).
 tempo(o_homem_invisivel,124).
 tempo(poltergeist_o_fenomeno,114).
 
+% ==========================================
+% REGRAS LOGICAS
+% ==========================================
 
-% Regras lógicas:
+% Regra 1: indica o filme adequado de acordo com a idade do usuario.
+pode_assistir(Filme, _) :-
+    classificacao(Filme, livre).
+
+% Nos demais casos, a idade precisa ser maior ou igual a classificacao.
+pode_assistir(Filme, Idade) :-
+    classificacao(Filme, Min),
+    number(Min),
+    Idade >= Min.
+
+% Regra 2: filme bem avaliado (nota do IMDb maior ou igual a 8.0).
+bem_avaliado(Filme) :-
+    nota(Filme, Nota),
+    Nota >= 8.0.
+
+% Regra 3: filme que cabe no tempo disponivel (em minutos).
+cabe_no_tempo(Filme, TempoDisponivel) :-
+    tempo(Filme, Duracao),
+    Duracao =< TempoDisponivel.
+
+% Regra 4: lista todos os filmes de um genero.
+% findall junta todas as respostas de filme(F, Genero) em uma lista.
+filmes_do_genero(Genero, Lista) :-
+    findall(Filme, filme(Filme, Genero), Lista).
+
+% Regra 5: recomenda um filme de um genero de acordo com a idade.
+recomenda(Filme, Genero, Idade) :-
+    filme(Filme, Genero),
+    pode_assistir(Filme, Idade),
+    bem_avaliado(Filme).
