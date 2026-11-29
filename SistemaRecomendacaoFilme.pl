@@ -1,4 +1,5 @@
 :- discontiguous filme/2, classificacao/2, ano/2, nota/2, tempo/2.
+:- set_prolog_flag(answer_write_options, [quoted(true), portray(true), max_depth(0), spacing(next_argument)]).
 % Base de conhecimento:
 
 % ==========================================
