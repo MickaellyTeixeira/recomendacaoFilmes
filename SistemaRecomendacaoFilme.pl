@@ -65,6 +65,7 @@ classificacao(no_limite_do_amanha,12).
 classificacao(duna,14).
 
 % Ano de lancamento
+ano('007_cassino_royale',2006).
 ano(duro_de_matar,1988).
 ano(john_wick,2014).
 ano(missao_impossivel,1996).
@@ -93,6 +94,7 @@ ano(no_limite_do_amanha,2014).
 ano(duna,2021).
 
 % Nota IMDB
+nota('007_cassino_royale',8.0).
 nota(duro_de_matar,8.2).
 nota(john_wick,7.5).
 nota(missao_impossivel,7.2).
@@ -148,6 +150,7 @@ tempo(avatar,162).
 tempo(maze_runner_correr_ou_morrer,113).
 tempo(no_limite_do_amanha,113).
 tempo(duna,135).
+
 
 
 % ==========================================
