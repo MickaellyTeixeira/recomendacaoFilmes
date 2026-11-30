@@ -24,16 +24,49 @@ Os fatos foram modelados utilizando os seguintes predicados:
 * `nota(Titulo, Nota).` — Registra a avaliação do filme no IMDb.
 * `tempo(Titulo, Minutos).` — Indica a duração total em minutos.
 
-## Exemplos de Consultas
+## Regras Lógicas Implementadas
 
-Após carregar o arquivo `SistemaRecomendacaoFilme.pl` no interpretador (como o SWI-Prolog), é possível realizar consultas como:
+Para permitir buscas inteligentes e recomendações personalizadas, foram criadas as seguintes regras de inferência:
+
+* `pode_assistir(Filme, Idade)` — Verifica se o usuário possui idade compatível com a classificação indicativa do filme (filmes com classificação `livre` são permitidos para qualquer idade).
+* `bem_avaliado(Filme)` — Filtra filmes aclamados pela crítica, retornando aqueles que possuem nota no IMDb maior ou igual a `8.0`.
+* `cabe_no_tempo(Filme, TempoDisponivel)` — Verifica se a duração do filme é menor ou igual ao tempo livre (em minutos) informado pelo usuário.
+* `filmes_do_genero(Genero, Lista)` — Utiliza o predicado `findall/3` para reunir em uma única lista todos os títulos pertencentes ao gênero consultado.
+* `recomenda(Filme, Genero, Idade)` — Regra principal de recomendação que combina critérios: retorna filmes do gênero desejado que sejam adequados à idade do usuário e bem avaliados (`nota >= 8.0`).
+
+## Como Executar
+
+1. Certifique-se de ter o **SWI-Prolog** instalado em sua máquina (ou utilize o ambiente online [SWISH](https://swish.swi-prolog.org/)).
+2. Clone este repositório ou baixe o arquivo `SistemaRecomendacaoFilmes.pl`.
+3. No terminal do SWI-Prolog, carregue a base de conhecimento:
 
 ```prolog
-% Listar todos os filmes de um gênero específico
-?- filme(Titulo, ficcao_cientifica).
+?- ['SistemaRecomendacaoFilmes.pl'].
+```
 
-% Buscar filmes com classificação livre e nota acima de 8.0
-?- classificacao(Titulo, livre), nota(Titulo, Nota), Nota > 8.0.
+## Exemplos de Consultas
 
-% Consultar dados completos de um filme
-?- filme(interestelar, Genero), ano(interestelar, Ano), tempo(interestelar, Duracao).
+Abaixo estão alguns exemplos práticos de consultas que podem ser executadas no interpretador:
+
+```prolog
+% Regra 1: Verificar se uma pessoa de 14 anos pode assistir a um filme específico
+pode_assistir(john_wick, 14).
+
+% Ou listar todos os filmes que uma pessoa de 12 anos pode assistir
+pode_assistir(Filme, 12).
+
+% Regra 2: Verificar se um filme é bem avaliado (nota >= 8.0)
+bem_avaliado(interestelar).
+
+% Ou listar todos os filmes bem avaliados da base
+bem_avaliado(Filme).
+
+% Regra 3: Verificar filmes que cabem em até 100 minutos
+cabe_no_tempo(Filme, 100).
+
+% Regra 4: Obter a lista de todos os filmes de um gênero
+filmes_do_genero(terror, Lista).
+
+% Regra 5: Recomendar filmes de ação bem avaliados para alguém de 16 anos
+recomenda(Filme, acao, 16).
+```
