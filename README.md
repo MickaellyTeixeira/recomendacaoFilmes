@@ -12,7 +12,7 @@ Projeto avaliativo desenvolvido para a disciplina de Lógica do curso de Ciênci
 
 O sistema consiste em uma base de conhecimento desenvolvida em Prolog para catalogar e recomendar filmes com base em critérios como gênero, classificação indicativa, ano de lançamento, nota no IMDb e tempo de duração.
 
-A base conta atualmente com **212 filmes** distribuídos entre **10 gêneros**: Ação, Animação, Comédia, Documentário, Drama, Ficção Científica, Romance, Stop Motion, Suspense e Terror.
+A base conta atualmente com **192 filmes** distribuídos entre **10 gêneros**: Ação, Animação, Comédia, Documentário, Drama, Ficção Científica, Romance, Stop Motion, Suspense e Terror.
 
 ## Estrutura da Base de Conhecimento
 
